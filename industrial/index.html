@@ -1,0 +1,229 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body>
+<title>Vexbiz Industrial</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --navy:#0f2a52; --navy-deep:#0a1d3b; --gold:#c08f2c; --gold-soft:#d9ad55;
+  --bg:#f6f3ea; --surface:#ffffff; --ink:#14233d; --muted:#5a6578; --line:#e2dbc9;
+  --band-ink:#f2f4f8; --band-muted:#aab6cc;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1426;--surface:#13203a;--ink:#e9edf5;--muted:#9aa7bd;--line:#24334f;--navy:#0f2547;--navy-deep:#081428;--gold:#d4a446;--gold-soft:#e2bb6a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-body);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.08;font-weight:800}
+h2 em,h1 em{font-style:normal;color:var(--gold)}
+.eyebrow{font:700 12px/1 var(--f-display);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px}
+.eyebrow::after{content:"";height:1px;flex:1;max-width:240px;background:currentColor;opacity:.5}
+.lead{color:var(--muted);max-width:64ch;font-size:18px;margin:0}
+section{padding-block:76px}
+.sec-head{display:grid;gap:16px;margin-bottom:40px}
+.band{background:var(--navy);color:var(--band-ink)}
+.band .lead{color:var(--band-muted)} .band h2{color:#fff}
+.ph{position:relative;overflow:hidden;background:var(--navy-deep)}
+
+.hero{padding-block:40px 0;overflow:hidden}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:700 11px/1 var(--f-display);letter-spacing:.24em;text-transform:uppercase;color:var(--band-muted)}
+.brand{display:flex;align-items:center;gap:12px;color:#fff}
+.brand svg{width:38px;height:38px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center;padding-block:48px 56px}
+.hero h1{font-size:clamp(36px,5.6vw,62px);line-height:1.02;font-weight:800;color:#fff}
+.hero .lead{margin-top:20px;font-size:19px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tags span{border:1px solid rgba(217,173,85,.55);color:var(--gold-soft);font:700 11px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;padding:9px 12px}
+.collage{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:180px 180px;gap:10px}
+.collage .ph:first-child{grid-row:1/3}
+.collage .ph{border:1px solid rgba(217,173,85,.25);display:flex;align-items:center;justify-content:center;min-height:180px;font:700 14px var(--f-display);color:var(--band-muted);letter-spacing:.1em;text-transform:uppercase}
+.wave{display:block;width:100%;height:60px}
+.stats{background:var(--navy-deep);color:var(--band-ink)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:28px 20px;border-right:1px solid rgba(255,255,255,.08)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:800 clamp(28px,3.8vw,42px)/1 var(--f-display);color:var(--gold-soft);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--band-muted);line-height:1.4}
+
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column}
+.svc .ph{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font:700 14px var(--f-display);color:var(--band-muted);letter-spacing:.1em;text-transform:uppercase}
+.svc .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.svc .k{font:700 11px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.svc h3{font-size:20px;line-height:1.2}
+.svc p{margin:0;color:var(--muted);font-size:15.5px}
+.svc ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:5px;font-size:14.5px}
+.svc li{padding-left:16px;position:relative}
+.svc li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;background:var(--gold)}
+.svc.text-only{background:var(--navy);border-color:var(--navy);color:var(--band-ink)}
+.svc.text-only p{color:var(--band-muted)} .svc.text-only h3{color:#fff}
+
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+.proc .step{background:var(--surface);border:1px solid var(--line);padding:28px 24px;counter-increment:step}
+.proc .step::before{content:counter(step,decimal-leading-zero);font:800 32px/1 var(--f-display);color:var(--gold-soft);display:block;margin-bottom:14px}
+.proc .step h3{font-size:18px;line-height:1.2;margin-bottom:8px}
+.proc .step p{margin:0;color:var(--muted);font-size:15px}
+
+/* RULES */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.rule{background:var(--surface);border:1px solid var(--line);padding:28px 24px}
+.rule .k{font:700 11px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.rule h3{font-size:20px;line-height:1.2;margin-bottom:8px}
+.rule p{margin:0;color:var(--muted);font-size:15.5px}
+
+.docs{background:var(--surface);border:1px solid var(--line);overflow-x:auto}
+.docs table{width:100%;border-collapse:collapse;font-size:15px;min-width:500px}
+.docs th{text-align:left;font:700 11px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);background:var(--navy);padding:14px 18px}
+.docs td{padding:12px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.docs tr:last-child td{border-bottom:0}
+.docs td.req{font:500 13px var(--f-mono);color:var(--gold);white-space:nowrap}
+
+.cta{padding-block:72px 60px}
+.cta-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-top:30px}
+.contact{display:grid;gap:12px}
+.contact .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.contact code{font:500 15px var(--f-mono);color:#fff;background:rgba(255,255,255,.07);padding:8px 12px;user-select:all}
+.copy{font:700 11px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;background:transparent;color:var(--gold-soft);border:1px solid var(--gold-soft);padding:9px 12px;cursor:pointer}
+.copy:hover,.copy:focus-visible{background:var(--gold-soft);color:var(--navy-deep);outline:none}
+.legal{margin-top:44px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:var(--band-muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.rise{animation:rise .7s ease-out both}.d1{animation-delay:.1s}.d2{animation-delay:.2s}
+@keyframes rise{from{transform:translateY(14px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+@media (max-width:900px){
+  .hero-grid,.scale-wrap,.cta-grid,.rules{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .proc{grid-template-columns:1fr 1fr}
+  .stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}
+}
+@media (max-width:560px){.svc-grid,.proc{grid-template-columns:1fr}.collage{grid-template-rows:140px 140px}section{padding-block:56px}}
+</style>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="none" stroke="#d9ad55" stroke-width="2"/><path d="M9 10 L20 31 L31 10" fill="none" stroke="#fff" stroke-width="4"/></svg><span>Vexbiz Industrial</span></div>
+      <span>Mercado Industrial · Acceso restringido · 2026</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1 class="rise">Suministros industriales entre <em>empresas verificadas</em>.</h1>
+        <p class="lead rise d1">Un mercado cerrado donde proveedores y prestadores de servicios industriales venden directamente a empresas aprobadas. Productos con precio publicado, servicios por solicitud. Solo empresas verificadas por Vexbiz.</p>
+        <div class="tags rise d2"><span>Venta directa</span><span>Entrada restringida</span><span>Empresa verificada</span><span>Productos y servicios</span></div>
+      </div>
+      <div class="collage rise d1">
+        <div class="ph"><span>Imagen: planta industrial</span></div>
+        <div class="ph"><span>Imagen: equipos petroleros</span></div>
+        <div class="ph"><span>Imagen: válvulas y tuberías</span></div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C 240 0, 480 60, 720 30 S 1200 8, 1440 26 L1440 60 L0 60 Z" fill="var(--navy-deep)"/><path d="M0 34 C 240 0, 480 60, 720 30 S 1200 8, 1440 26" fill="none" stroke="var(--gold)" stroke-width="5"/></svg>
+</header>
+<div class="stats"><div class="wrap">
+  <div class="stat"><b>5</b><span>Nichos industriales activos</span></div>
+  <div class="stat"><b>+350</b><span>Categorías de productos y servicios</span></div>
+  <div class="stat"><b>4</b><span>Reglas de admisión con aprobación</span></div>
+  <div class="stat"><b>2</b><span>Tipos de cuenta: Proveedor y Servicios</span></div>
+</div></div>
+
+<!-- CÓMO FUNCIONA -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">¿Cómo funciona?</span><h2>Un mercado cerrado con <em>reglas claras</em>.</h2><p class="lead">Solo entran empresas verificadas por Vexbiz. Los productos se compran al carrito; los servicios se solicitan directamente al prestador.</p></div>
+    <div class="rules">
+      <div class="rule"><div class="k">Productos</div><h3>Venta directa al carrito</h3><p>Los proveedores publican con precio. Los compradores agregan al carrito y pagan. El proveedor despacha y cobra por la plataforma.</p></div>
+      <div class="rule"><div class="k">Servicios</div><h3>Solicitud al prestador</h3><p>Las empresas de servicios publican lo que ofrecen. Los compradores envían una solicitud y se acuerdan las condiciones directamente.</p></div>
+      <div class="rule"><div class="k">Entrada</div><h3>Acceso restringido con aprobación</h3><p>Cada empresa que quiere entrar al mercado Industrial debe solicitar acceso. Vexbiz revisa sus documentos y aprueba o rechaza la solicitud.</p></div>
+      <div class="rule"><div class="k">Visibilidad</div><h3>Solo miembros del segmento</h3><p>Los productos y servicios del mercado Industrial solo son visibles para las empresas aprobadas. Los demás usuarios de Vexbiz no los ven.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOS DE CUENTA -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Tipos de cuenta</span><h2>Dos formas de <em>participar</em>.</h2><p class="lead">Según lo que haga tu empresa, eliges el tipo de cuenta que te corresponde.</p></div>
+    <div class="svc-grid" style="grid-template-columns:1fr 1fr">
+      <article class="svc"><div class="ph"><span>Imagen: proveedor</span></div><div class="body"><span class="k">Proveedor industrial</span><h3>Vende productos y equipos</h3><p>Para empresas que venden productos industriales: válvulas, bombas, herramientas, equipos, repuestos y materiales.</p><ul><li>Publica con precio y existencias</li><li>Venta directa al carrito</li><li>Cobro por la plataforma</li></ul></div></article>
+      <article class="svc"><div class="ph"><span>Imagen: servicios</span></div><div class="body"><span class="k">Servicios industriales</span><h3>Presta servicios a la industria</h3><p>Para empresas que ofrecen servicios: mantenimiento, instalación, inspección, consultoría, transporte industrial.</p><ul><li>Publica tus servicios</li><li>Recibe solicitudes</li><li>Acuerda condiciones con el cliente</li></ul></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO ENTRAR -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Cómo entrar</span><h2>Del registro a la <em>aprobación</em>.</h2><p class="lead">Cinco pasos para entrar al mercado Industrial.</p></div>
+    <div class="proc" style="grid-template-columns:repeat(5,1fr)">
+      <div class="step"><h3>Crea tu cuenta</h3><p>Elige Proveedor industrial o Servicios industriales.</p></div>
+      <div class="step"><h3>Confirma correo</h3><p>Te enviamos un enlace de verificación a tu correo.</p></div>
+      <div class="step"><h3>Registra empresa</h3><p>RIF, razón social, WhatsApp y qué hace tu empresa.</p></div>
+      <div class="step"><h3>Sube documentos</h3><p>RIF, acta constitutiva y cédula del representante.</p></div>
+      <div class="step"><h3>Aprobación</h3><p>Vexbiz verifica tu empresa y aprueba tu entrada al mercado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NICHOS -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Nichos activos</span><h2>Cinco nichos con <em>cientos de categorías</em>.</h2></div>
+    <div class="svc-grid">
+      <article class="svc text-only"><div class="body"><span class="k">126 categorías</span><h3>Industrial</h3><p>Válvulas, bombas, instrumentación, tuberías, equipos de proceso, soldadura y seguridad industrial.</p></div></article>
+      <article class="svc text-only"><div class="body"><span class="k">91 categorías</span><h3>Ferretería</h3><p>Herramientas manuales y eléctricas, fijación, electricidad, plomería y materiales de construcción.</p></div></article>
+      <article class="svc text-only"><div class="body"><span class="k">63 categorías</span><h3>Automotriz</h3><p>Repuestos, lubricantes, baterías, filtros, frenos, suspensión y accesorios vehiculares.</p></div></article>
+      <article class="svc text-only"><div class="body"><span class="k">41 categorías</span><h3>Refrigeración</h3><p>Compresores, condensadores, evaporadores, gases refrigerantes y herramientas HVAC.</p></div></article>
+      <article class="svc text-only"><div class="body"><span class="k">37 categorías</span><h3>Telecomunicaciones</h3><p>Cables, conectores, fibra óptica, antenas, equipos de red y herramientas de instalación.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- DOCUMENTOS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Documentos requeridos</span><h2>Lo que necesitas para <em>entrar al mercado</em>.</h2></div>
+    <div class="docs" style="margin-bottom:28px">
+      <table>
+        <thead><tr><th colspan="3">Proveedor industrial (perfil Empresa)</th></tr><tr><th>Documento</th><th>Obligatorio</th><th>Bloquea</th></tr></thead>
+        <tbody>
+          <tr><td>RIF de la empresa</td><td class="req">Sí</td><td>Publicar y cobrar</td></tr>
+          <tr><td>Acta constitutiva</td><td class="req">Sí</td><td>Publicar y cobrar</td></tr>
+          <tr><td>Cédula del representante</td><td class="req">Sí</td><td>Publicar y cobrar</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="docs">
+      <table>
+        <thead><tr><th colspan="3">Servicios industriales (perfil Empresa de servicios)</th></tr><tr><th>Documento</th><th>Obligatorio</th><th>Bloquea</th></tr></thead>
+        <tbody>
+          <tr><td>RIF de la empresa</td><td class="req">Sí</td><td>Publicar y cobrar</td></tr>
+          <tr><td>Acta constitutiva</td><td class="req">Sí</td><td>Publicar y cobrar</td></tr>
+          <tr><td>Cédula del representante</td><td class="req">Sí</td><td>Publicar y cobrar</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer class="band cta">
+  <div class="wrap">
+    <span class="eyebrow">Vexbiz Industrial</span>
+    <h2 style="margin-top:16px;font-size:clamp(32px,5vw,52px);max-width:18ch">Suministros industriales entre <em>empresas que confían</em>.</h2>
+    <div class="cta-grid">
+      <p class="lead">Un mercado cerrado para empresas verificadas. Productos con precio publicado, servicios por solicitud, entrada con aprobación.</p>
+      <div class="contact">
+        <div class="row"><code>comercializacion1@vexbiz.com</code><button class="copy" id="c1" data-t="comercializacion1@vexbiz.com">Copiar</button></div>
+        <div class="row"><code>+58 422-0232852</code><button class="copy" id="c2" data-t="+58 422-0232852">Copiar</button></div>
+        <div style="color:var(--band-muted);font-size:15px">Venezuela · ve.vexbiz.com</div>
+      </div>
+    </div>
+    <div class="legal"><span>Vexbiz Industrial · Mercado industrial restringido</span><span>Vexbiz Corporación Tecnológica Industrial, C.A. · RIF J-50811824-3</span></div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t,done=()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1600)};try{navigator.clipboard.writeText(t).then(done)}catch(e){}}));
+</script>
+</body></html>
