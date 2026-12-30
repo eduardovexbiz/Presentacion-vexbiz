@@ -99,6 +99,8 @@ p{margin:0}
 .hub{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#0F2B55,#0A1532 70%);border:1.5px solid var(--gold);box-shadow:0 0 0 12px rgba(217,163,58,.06),0 0 70px rgba(217,163,58,.3);font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.04em}
 .hub b{color:var(--gold)}
 .netbox .node.static-pos{position:absolute}
+#netbox{aspect-ratio:1/1;max-height:min(70vh,calc(var(--ph,900px) - 100px))}
+#netbox .node span i{font-style:normal;background:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media (max-width:860px){
   .duo{grid-template-columns:1fr;gap:24px}
   .anim .duo{grid-template-rows:auto 1fr;align-content:start;padding-top:86px;gap:10px}
@@ -129,7 +131,11 @@ html:not(.pressed) .sb.next{animation:sbpulse 1.8s ease-in-out infinite}
 .sbc b{font-size:30px;color:var(--text);font-weight:700;margin-right:2px}
 @media (max-width:560px){.sb{min-height:60px;font-size:18px}.sb.prev span{display:none}.sb.prev{padding:0;width:60px}.sbc{min-width:60px;font-size:16px}.sbc b{font-size:26px}}
 .stp.anim .cdots{display:none}
-@media (max-width:860px){.stp.anim .panels{bottom:14px}.stp.anim .duo .netbox{width:min(100%,33vh)}.stp.anim .paybox{width:min(100%,35vh);margin-bottom:22px}}
+@media (max-width:860px){.stp.anim .panels{bottom:14px}.stp.anim .duo .netbox{width:min(100%,33vh)}.stp.anim .paybox{width:min(100%,35vh);margin-bottom:22px}
+  .stp #s-net .pin{height:max(var(--ph,680px),740px)}
+  .stp.anim #s-net .duo{padding-top:70px}
+  .stp.anim #netbox{width:min(100%,420px);aspect-ratio:auto;height:336px;max-height:none}
+  #netbox .node{gap:3px}#netbox .node .dot{width:30px;height:30px}#netbox .node span{font-size:11px;letter-spacing:.04em;line-height:1.05}}
 
 /* ===== ch2 actor cards ===== */
 /* auto mode: scenes keep their animated layout but play on a timer instead of scroll */
@@ -185,6 +191,13 @@ html:not(.pressed) .sb.next{animation:sbpulse 1.8s ease-in-out infinite}
 .card .tag{position:relative;font-family:var(--display);font-weight:600;font-size:calc(var(--cw,210px) * .062);letter-spacing:.2em;text-transform:uppercase;display:flex;justify-content:space-between}
 .card svg{position:relative;width:46%;height:auto;align-self:center;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .card .name{position:relative;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:calc(var(--cw,210px) * .102);line-height:.95}
+.soon{font-family:var(--display);font-weight:600;text-transform:uppercase;white-space:nowrap;line-height:1;background:var(--ink);color:var(--gold-hi);border:1px solid var(--gold);border-radius:999px}
+.card .soon{position:relative;align-self:flex-start;margin-inline:-6px;font-size:max(11px,calc(var(--cw,210px) * .08));letter-spacing:.04em;padding:.3em .55em}
+.step>.soon{margin:16px 0 0!important}
+.chap .soon{margin:-4px 0!important}
+#s-ind .chap{flex-wrap:wrap}
+.num .soon{position:relative;top:-4px;margin-block:-4px!important}
+.panel .soon,.num .soon,.chap .soon,.step>.soon{display:inline-block;margin-left:8px;font-size:14px;letter-spacing:.1em;padding:5px 11px}
 .c0{background:linear-gradient(155deg,#F6D07A,#C08A2C 70%,#8E6119);color:#0A1532}
 .c1{background:linear-gradient(155deg,#17407E,#0A1F47 65%,#040E24);color:#F2C768}
 .c2{background:linear-gradient(155deg,#3B6389,#17304D 65%,#0B1A2E);color:#E8EEF7}
@@ -403,49 +416,51 @@ section.block{padding-block:clamp(72px,10vw,130px)}
 </section>
 
 <!-- CAP 2: PROTAGONISTAS -->
-<section class="scene" id="s-cards" style="--len:780vh" data-chapter="Capítulo 2|Los protagonistas">
+<section class="scene" id="s-cards" style="--len:900vh" data-chapter="Capítulo 2|Los protagonistas">
   <div class="pin" id="cardStage">
     <div class="cards-intro" id="cIntro">
       <p class="chap">Capítulo 2 · Los protagonistas</p>
-      <h2>Once actores. <span class="gold">Un solo motor.</span></h2>
+      <h2>Trece actores. <span class="gold">Un solo motor.</span></h2>
       <p>Cada actor gana cuando otro vende. Así participa cada uno.</p>
     </div>
     <div class="cards-layer" aria-hidden="true">
       <div class="card c0"><div class="tag"><span>Demanda</span><span>VX</span></div><svg viewBox="0 0 48 48"><path d="M10 16h28l-3 24H13z"/><path d="M18 20v-6a6 6 0 0 1 12 0v6"/></svg><div class="name">Cliente</div></div>
-      <div class="card c1"><div class="tag"><span>Prescriptor</span><span>VX</span></div><svg viewBox="0 0 48 48"><path d="M30 8a9 9 0 0 0-8.5 12L9 32.5a3.5 3.5 0 0 0 5 5L26.5 25A9 9 0 0 0 38 16l-5.5 2.5-4-4L31 9z"/></svg><div class="name">Técnico</div></div>
-      <div class="card c5"><div class="tag"><span>Servicios</span><span>VX</span></div><svg viewBox="0 0 48 48"><rect x="8" y="16" width="32" height="22" rx="3"/><path d="M18 16v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M8 26h32M22 26v4h4v-4"/></svg><div class="name">Persona natural de servicios</div></div>
-      <div class="card c1"><div class="tag"><span>Oferta</span><span>VX</span></div><svg viewBox="0 0 48 48"><path d="M8 20l3-10h26l3 10M8 20v18h32V20M8 20c0 3 2.5 5 5.3 5s5.4-2 5.4-5c0 3 2.4 5 5.3 5s5.3-2 5.3-5c0 3 2.5 5 5.4 5S40 23 40 20"/><path d="M20 38v-8h8v8"/></svg><div class="name">Empresa proveedora</div></div>
+      <div class="card c1"><div class="tag"><span>Prescriptor</span><span>VX</span></div><svg viewBox="0 0 48 48"><path d="M30 8a9 9 0 0 0-8.5 12L9 32.5a3.5 3.5 0 0 0 5 5L26.5 25A9 9 0 0 0 38 16l-5.5 2.5-4-4L31 9z"/></svg><div class="name">Técnico Independiente</div></div>
+      <div class="card c5"><div class="tag"><span>Servicios</span><span>VX</span></div><svg viewBox="0 0 48 48"><rect x="8" y="16" width="32" height="22" rx="3"/><path d="M18 16v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M8 26h32M22 26v4h4v-4"/></svg><div class="name">Profesional Independiente</div></div>
+      <div class="card c1"><div class="tag"><span>Oferta</span><span>VX</span></div><svg viewBox="0 0 48 48"><path d="M8 20l3-10h26l3 10M8 20v18h32V20M8 20c0 3 2.5 5 5.3 5s5.4-2 5.4-5c0 3 2.4 5 5.3 5s5.3-2 5.3-5c0 3 2.5 5 5.4 5S40 23 40 20"/><path d="M20 38v-8h8v8"/></svg><div class="name">Tienda</div></div>
       <div class="card c1"><div class="tag"><span>Servicios</span><span>VX</span></div><svg viewBox="0 0 48 48"><path d="M20 8l-4 8h16l-4-8z"/><path d="M14 16v4h20v-4"/><path d="M30 8a9 9 0 0 0-8.5 12L9 32.5a3.5 3.5 0 0 0 5 5L26.5 25A9 9 0 0 0 38 16l-5.5 2.5-4-4L31 9z"/></svg><div class="name">Empresa de servicios</div></div>
-      <div class="card c0"><div class="tag"><span>Origen</span><span>VX</span></div><svg viewBox="0 0 48 48"><circle cx="24" cy="20" r="12"/><path d="M12 20h24M24 8c-4 4-6 8-6 12s2 8 6 12M24 8c4 4 6 8 6 12s-2 8-6 12"/><path d="M8 36h32l-3 6H11z"/></svg><div class="name">Empresa importadora</div></div>
-      <div class="card c1"><div class="tag"><span>Logística</span><span>VX</span></div><svg viewBox="0 0 48 48"><path d="M4 14h22v18H4zM26 20h8l6 6v6H26z"/><circle cx="12" cy="35" r="3.5"/><circle cx="34" cy="35" r="3.5"/></svg><div class="name">Transportistas</div></div>
-      <div class="card c0"><div class="tag"><span>Origen</span><span>VX</span></div><svg viewBox="0 0 48 48"><path d="M6 40V22l10 6v-6l10 6v-6l10 6V10h6v30z"/><path d="M12 34h4M22 34h4M32 34h4"/></svg><div class="name">Fabricante Nacional</div></div>
+      <div class="card c0"><div class="tag"><span>Origen</span><span>VX</span></div><svg viewBox="0 0 48 48"><circle cx="24" cy="20" r="12"/><path d="M12 20h24M24 8c-4 4-6 8-6 12s2 8 6 12M24 8c4 4 6 8 6 12s-2 8-6 12"/><path d="M8 36h32l-3 6H11z"/></svg><div class="name">Importador</div></div>
+      <div class="card c1"><div class="tag"><span>Logística</span><span>VX</span></div><svg viewBox="0 0 48 48"><path d="M4 14h22v18H4zM26 20h8l6 6v6H26z"/><circle cx="12" cy="35" r="3.5"/><circle cx="34" cy="35" r="3.5"/></svg><div class="soon">Próximamente</div><div class="name">Transportistas</div></div>
+      <div class="card c0"><div class="tag"><span>Origen</span><span>VX</span></div><svg viewBox="0 0 48 48"><path d="M6 40V22l10 6v-6l10 6v-6l10 6V10h6v30z"/><path d="M12 34h4M22 34h4M32 34h4"/></svg><div class="name">Fabricantes</div></div>
       <div class="card c3"><div class="tag"><span>Distribución</span><span>VX</span></div><svg viewBox="0 0 48 48"><path d="M6 40V18L24 8l18 10v22"/><path d="M14 40V26h20v14M14 32h20"/></svg><div class="name">Mayorista</div></div>
       <div class="card c1"><div class="tag"><span>Distribución</span><span>VX</span></div><svg viewBox="0 0 48 48"><rect x="6" y="12" width="16" height="14" rx="2"/><rect x="26" y="18" width="16" height="14" rx="2"/><path d="M14 26v8h20"/><rect x="10" y="34" width="12" height="8" rx="1"/></svg><div class="name">Distribuidor</div></div>
-      <div class="card c0"><div class="tag"><span>Origen</span><span>VX</span></div><svg viewBox="0 0 48 48"><circle cx="20" cy="18" r="10"/><path d="M10 18h20M20 8c-3 3-5 6-5 10s2 7 5 10M20 8c3 3 5 6 5 10s-2 7-5 10"/><path d="M32 22l10 6v-6l-10 6v-6z"/><path d="M28 34h14v8H28z"/></svg><div class="name">Fabricante internacional</div></div>
+      <div class="card c0"><div class="tag"><span>Origen</span><span>VX</span></div><svg viewBox="0 0 48 48"><circle cx="20" cy="18" r="10"/><path d="M10 18h20M20 8c-3 3-5 6-5 10s2 7 5 10M20 8c3 3 5 6 5 10s-2 7-5 10"/><path d="M32 22l10 6v-6l-10 6v-6z"/><path d="M28 34h14v8H28z"/></svg><div class="soon">Próximamente</div><div class="name">Fabricante internacional</div></div>
+      <div class="card c1"><div class="tag"><span>Industria</span><span>VX</span></div><svg viewBox="0 0 48 48"><path d="M5 24h8v4h22v-4h8v14h-8v-4H13v4H5z"/><path d="M18 28a6 6 0 0 1 12 0M24 22v-9M14 13h20"/></svg><div class="soon">Próximamente</div><div class="name">Proveedor industrial</div></div>
+      <div class="card c5"><div class="tag"><span>Industria</span><span>VX</span></div><svg viewBox="0 0 48 48"><path d="M9 31a15 15 0 0 1 30 0"/><path d="M5 31h38v5H5zM20 25V13h8v12"/></svg><div class="soon">Próximamente</div><div class="name">Servicios industriales</div></div>
     </div>
     <div class="panels">
       <article class="panel"><p class="role">Actor 1 · Demanda</p><h3>Cliente</h3><p class="say">Compra todo lo que necesita en una sola pantalla, con un solo pago.</p>
         <ul><li>Carrito multi-tienda: productos y servicios de distintos comercios y nichos en un mismo pedido.</li><li>Pre-orden sin cargo: no se cobra hasta que el proveedor confirma que tiene el producto.</li><li>Un solo repartidor recoge en cada tienda y entrega todo consolidado.</li><li>Al contratar un servicio, el pago queda en garantía hasta que confirma el trabajo.</li></ul>
         <p class="link"><b>En el ecosistema:</b> su compra activa a proveedores, mayoristas, técnicos y transportistas a la vez.</p></article>
-      <article class="panel"><p class="role">Actor 2 · Prescriptor</p><h3>Técnico</h3><p class="say">El técnico orienta la decisión del consumidor. Con Vexbiz, esa confianza se convierte en ingreso.</p>
+      <article class="panel"><p class="role">Actor 2 · Prescriptor</p><h3>Técnico Independiente</h3><p class="say">El técnico orienta la decisión del consumidor. Con Vexbiz, esa confianza se convierte en ingreso.</p>
         <ul><li>Perfil propio en el directorio especializado de servicios.</li><li>Código Único de Partner: recomienda productos del catálogo a sus clientes.</li><li>Bonificación automática por cada venta que impulsa, acumulada en su Wallet.</li><li>Retiro de bonificaciones por pago móvil en los días de corte.</li></ul>
         <p class="link"><b>En el ecosistema:</b> es el motor de ventas en la calle y conecta al cliente con el inventario de los proveedores.</p></article>
-      <article class="panel"><p class="role">Actor 3 · Servicios</p><h3>Persona natural de servicios</h3><p class="say">Persona natural que presta servicios de forma independiente, con perfil propio en el directorio.</p>
+      <article class="panel"><p class="role">Actor 3 · Servicios</p><h3>Profesional Independiente</h3><p class="say">Persona natural que presta servicios de forma independiente, con perfil propio en el directorio.</p>
         <ul><li>Rubros como refrigeración, mecánica, instalación de GPS, grúa y auxilio vial.</li><li>Contratación y cobro 100% digital dentro de la plataforma.</li><li>Pago en depósito de garantía: el cliente contrata con confianza y el cobro está asegurado.</li><li>Visibilidad junto al catálogo de productos que sus clientes ya compran.</li></ul>
         <p class="link"><b>En el ecosistema:</b> completa la oferta; el cliente compra el repuesto y contrata la instalación en el mismo lugar.</p></article>
-      <article class="panel"><p class="role">Actor 4 · Oferta</p><h3>Empresa proveedora</h3><p class="say">La empresa vende en línea sin hacer el trabajo técnico. Solo monitorea sus ganancias.</p>
+      <article class="panel"><p class="role">Actor 4 · Oferta</p><h3>Tienda</h3><p class="say">La tienda vende en línea sin hacer el trabajo técnico. Solo monitorea sus ganancias.</p>
         <ul><li>Carga automatizada de inventario con IA: ficha detallada y fotografía de cada ítem.</li><li>Sus productos entran rápido al catálogo infinito, frente a toda la demanda.</li><li>El dinero se libera al momento del pago, listo para facturar y despachar.</li><li>Pasarela de pago y logística de última milla ya integradas.</li></ul>
         <p class="link"><b>En el ecosistema:</b> se abastece de mayoristas y vende a clientes y técnicos.</p></article>
       <article class="panel"><p class="role">Actor 5 · Servicios</p><h3>Empresa de servicios</h3><p class="say">Empresa que presta servicios profesionales y técnicos a través de la plataforma.</p>
         <ul><li>Gestoría de trámites, servicios contables, legales, desarrollo de software y más.</li><li>Contratación y cobro digital, con el pago en garantía hasta la conformidad.</li><li>Clientes que ya compran y venden en la plataforma y necesitan servicios.</li><li>Sin montar página web ni sistema de cobro propio.</li></ul>
         <p class="link"><b>En el ecosistema:</b> acompaña a cada negocio en lo legal, lo contable y lo administrativo.</p></article>
-      <article class="panel"><p class="role">Actor 6 · Origen</p><h3>Empresa importadora</h3><p class="say">Importa mercancía y la coloca en el mercado venezolano a través de la plataforma.</p>
+      <article class="panel"><p class="role">Actor 6 · Origen</p><h3>Importador</h3><p class="say">Importa mercancía y la coloca en el mercado venezolano a través de la plataforma.</p>
         <ul><li>Publica catálogo importado con precio y existencias.</li><li>Empresa verificada en 72 horas: RIF y acta constitutiva.</li><li>Acceso a compradores verificados por categoría.</li><li>Pagos seguros con split y conversión a bolívares.</li></ul>
         <p class="link"><b>En el ecosistema:</b> trae productos del mundo directo al mercado venezolano.</p></article>
-      <article class="panel"><p class="role">Actor 7 · Logística</p><h3>Transportistas</h3><p class="say">Repartidores independientes que realizan la entrega de última milla para todos los pedidos.</p>
+      <article class="panel"><p class="role">Actor 7 · Logística <span class="soon">Próximamente</span></p><h3>Transportistas</h3><p class="say">Repartidores independientes que realizan la entrega de última milla para todos los pedidos.</p>
         <ul><li>Recogen en cada tienda del pedido y entregan consolidado.</li><li>Flete en custodia bancaria hasta la confirmación de entrega.</li><li>Cobertura multiparada optimizada por la plataforma.</li><li>Cobro automático al confirmar la entrega.</li></ul>
         <p class="link"><b>En el ecosistema:</b> conecta la tienda con el cliente final y cierra el ciclo de la venta.</p></article>
-      <article class="panel"><p class="role">Actor 8 · Origen</p><h3>Fabricante Nacional</h3><p class="say">Produce mercancía nacional y la coloca en volumen a mayoristas y distribuidores.</p>
+      <article class="panel"><p class="role">Actor 8 · Origen</p><h3>Fabricantes</h3><p class="say">Produce mercancía nacional y la coloca en volumen a mayoristas y distribuidores.</p>
         <ul><li>Vitrina digital para su catálogo completo frente a toda la red.</li><li>Ventas B2B en volumen a mayoristas y distribuidores.</li><li>Carga del catálogo con IA: fichas técnicas y fotografía de cada producto.</li><li>Perfil verificado con nombre comercial visible para toda la red.</li></ul>
         <p class="link"><b>En el ecosistema:</b> es el origen nacional de la cadena productiva.</p></article>
       <article class="panel"><p class="role">Actor 9 · Distribución</p><h3>Mayorista</h3><p class="say">Compra en volumen a fabricantes e importadores y distribuye en lotes a las tiendas.</p>
@@ -454,12 +469,18 @@ section.block{padding-block:clamp(72px,10vw,130px)}
       <article class="panel"><p class="role">Actor 10 · Distribución</p><h3>Distribuidor</h3><p class="say">Lleva productos del fabricante y del mayorista a tiendas y empresas en toda la región.</p>
         <ul><li>Canal B2B con múltiples proveedores y fabricantes.</li><li>Inventario cargado y exhibido automáticamente.</li><li>Logística y cobertura regional ampliada por la plataforma.</li><li>Cobros digitales y seguimiento de pedidos en tiempo real.</li></ul>
         <p class="link"><b>En el ecosistema:</b> amplía el alcance del fabricante a nivel regional.</p></article>
-      <article class="panel"><p class="role">Actor 11 · Origen</p><h3>Fabricante internacional</h3><p class="say">Fabrica fuera de Venezuela y coloca sus productos en el mercado a través de Vexbiz.</p>
+      <article class="panel"><p class="role">Actor 11 · Origen <span class="soon">Próximamente</span></p><h3>Fabricante internacional</h3><p class="say">Fabrica fuera de Venezuela y coloca sus productos en el mercado a través de Vexbiz.</p>
         <ul><li>Misma plataforma y mercado que el fabricante nacional.</li><li>Perfil verificado internacional con marca y catálogo completo.</li><li>Ventas B2B a distribuidores, mayoristas y tiendas venezolanas.</li><li>Carga del catálogo con IA y pagos seguros con conversión.</li></ul>
         <p class="link"><b>En el ecosistema:</b> es el origen internacional de la cadena productiva.</p></article>
+      <article class="panel"><p class="role">Actor 12 · Industria <span class="soon">Próximamente</span></p><h3>Proveedor industrial</h3><p class="say">Vende productos y equipos a la industria dentro de un mercado de acceso restringido.</p>
+        <ul><li>Productos con precio publicado, listos para el carrito.</li><li>Solo los miembros del mercado Industrial ven su catálogo.</li><li>Compradores del sector industrial en un mismo lugar.</li><li>Registro como empresa, con documentos verificados.</li></ul>
+        <p class="link"><b>En el ecosistema:</b> abastece a la industria con productos y equipos.</p></article>
+      <article class="panel"><p class="role">Actor 13 · Industria <span class="soon">Próximamente</span></p><h3>Servicios industriales</h3><p class="say">Empresa que presta servicios especializados a la industria.</p>
+        <ul><li>Recibe solicitudes y acuerda las condiciones con cada cliente.</li><li>Solo los miembros del mercado Industrial ven sus servicios.</li><li>Comparte mercado con los proveedores de productos industriales.</li><li>Registro como empresa, con documentos verificados.</li></ul>
+        <p class="link"><b>En el ecosistema:</b> pone el servicio donde la industria ya compra.</p></article>
     </div>
     <div class="cards-outro" id="cOutro"><p class="eyebrow">Éxito compartido</p><h2>Nosotros ponemos la tecnología. <span class="gold">Ustedes, el negocio.</span></h2><p>Vexbiz es intermediario digital: no compite con sus aliados, les da la infraestructura para vender más.</p></div>
-    <div class="cdots" id="cdots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="cdots" id="cdots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   </div>
 </section>
 
@@ -482,7 +503,7 @@ section.block{padding-block:clamp(72px,10vw,130px)}
             <div class="step on"><p class="num">Paso 1 de 5</p><h3>El agente Vexbiz digitaliza tu inventario</h3><p>El comercio entrega su lista y la plataforma procesa cada ítem: ficha detallada y fotografía, sin trabajo manual.</p></div>
             <div class="step"><p class="num">Paso 2 de 5</p><h3>Entra al catálogo infinito</h3><p>El producto queda expuesto en una plataforma multinicho, junto a servicios y a otros comercios, frente a toda la demanda.</p></div>
             <div class="step"><p class="num">Paso 3 de 5</p><h3>El cliente paga seguro</h3><p>Pasarela integrada con Pago Móvil, transferencias, tarjetas y cripto. Un solo pago se divide automáticamente entre las partes.</p></div>
-            <div class="step"><p class="num">Paso 4 de 5</p><h3>Llega por la última milla</h3><p>Un transportista independiente recoge en cada tienda del pedido y lo entrega consolidado en la puerta del cliente.</p></div>
+            <div class="step"><p class="num">Paso 4 de 5 <span class="soon">Próximamente</span></p><h3>Llega por la última milla</h3><p>Un transportista independiente recoge en cada tienda del pedido y lo entrega consolidado en la puerta del cliente.</p></div>
             <div class="step"><p class="num">Paso 5 de 5</p><h3>El comercio ve sus ganancias</h3><p>Todo el ciclo ocurrió solo. El negocio únicamente se ocupa de monitorear lo que vende.</p></div>
           </div>
         </div>
@@ -540,7 +561,7 @@ section.block{padding-block:clamp(72px,10vw,130px)}
         <div class="steps">
           <div class="step on"><h3>Antes de cobrar, <span class="gold">se confirma el stock</span></h3><p>El pedido nace como pre-orden y el cliente no paga nada. El proveedor tiene pocos minutos para confirmar su existencia; si no responde, se cancela sola.</p></div>
           <div class="step"><h3>Un pago <span class="gold">se divide solo</span></h3><p>El cliente paga una vez. El proveedor recibe al instante para facturar y despachar, y el flete queda en custodia bancaria.</p></div>
-          <div class="step"><h3>El flete se libera <span class="gold">al entregar</span></h3><p>El transportista cobra cuando el cliente confirma que recibió su pedido. En servicios pasa igual: el pago queda en garantía hasta que el trabajo está a conformidad.</p></div>
+          <div class="step"><h3>El flete se libera <span class="gold">al entregar</span></h3><span class="soon">Transportistas: próximamente</span><p>El transportista cobra cuando el cliente confirma que recibió su pedido. En servicios pasa igual: el pago queda en garantía hasta que el trabajo está a conformidad.</p></div>
         </div>
         <div class="ticks" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
       </div>
@@ -598,7 +619,7 @@ section.block{padding-block:clamp(72px,10vw,130px)}
   <div class="pin">
     <div class="duo">
       <div>
-        <p class="chap">Capítulo 6 · Importadores</p>
+        <p class="chap">Capítulo 8 · Importadores</p>
         <div class="head"><h2>Productos del mundo, <span class="gold">directo al mercado venezolano</span></h2></div>
         <div class="steps">
           <div class="step on"><h3>PUBLICA TU CATÁLOGO IMPORTADO</h3><p>Sube tus productos con precio y existencias. Los compradores verificados te encuentran por categoría y compran directo al carrito.</p></div>
@@ -644,11 +665,11 @@ section.block{padding-block:clamp(72px,10vw,130px)}
   <div class="pin">
     <div class="duo">
       <div>
-        <p class="chap">Capítulo 7 · Fabricantes</p>
+        <p class="chap">Capítulo 9 · Fabricantes</p>
         <div class="head"><h2>Fabricado aquí, <span class="gold">vendido por Vexbiz</span></h2></div>
         <div class="steps">
           <div class="step on"><h3>DEL FABRICANTE AL COMPRADOR</h3><p>Sin intermediarios. Publica tu línea de productos con marca, modelo y precio de fábrica. Los compradores agregan al carrito y tú despachas.</p></div>
-          <div class="step"><h3>NACIONAL E INTERNACIONAL</h3><p>Dos tipos de cuenta para fabricantes de Venezuela y del exterior. La misma plataforma, el mismo mercado.</p></div>
+          <div class="step"><h3>NACIONAL E INTERNACIONAL</h3><span class="soon">Internacional: próximamente</span><p>Dos tipos de cuenta para fabricantes de Venezuela y del exterior. La misma plataforma, el mismo mercado.</p></div>
           <div class="step"><h3>TU MARCA, VISIBLE PARA TODO EL PAÍS</h3><p>Perfil verificado con tu nombre comercial. Distribuidores, tiendas y mayoristas te encuentran.</p></div>
         </div>
         <div class="ticks" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
@@ -703,7 +724,7 @@ section.block{padding-block:clamp(72px,10vw,130px)}
   <div class="pin">
     <div class="duo">
       <div>
-        <p class="chap">Capítulo 8 · Industrial</p>
+        <p class="chap"><span>Capítulo 10 · Industrial</span><span class="soon">Próximamente</span></p>
         <div class="head"><h2>Un mercado cerrado para <span class="gold">empresas que confían</span></h2></div>
         <div class="steps">
           <div class="step on"><h3>SOLO EMPRESAS VERIFICADAS</h3><p>Entrada restringida con aprobación. Cada empresa pide acceso y Vexbiz revisa sus documentos antes de aprobarla.</p></div>
@@ -798,16 +819,23 @@ section.block{padding-block:clamp(72px,10vw,130px)}
     fab:'<path d="M3 20v-9l5 3v-3l5 3v-3l5 3V5h3v15z"/>',
     pro:'<path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
     card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+    srv:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"/><circle cx="12" cy="12" r="6"/>',
+    imp:'<circle cx="12" cy="9.5" r="6"/><path d="M6 9.5h12M12 3.5c-2 2-3 4-3 6s1 4 3 6M12 3.5c2 2 3 4 3 6s-1 4-3 6M4 18h16l-1.5 3h-13z"/>',
+    dis:'<rect x="8" y="3" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/>',
+    fin:'<circle cx="8" cy="7.5" r="5"/><path d="M3 7.5h10M8 2.5c-3 3-3 7 0 10M8 2.5c3 3 3 7 0 10M10 21v-6l4 2.5V15l4 2.5V11h3v10z"/>',
+    val:'<path d="M2.5 12h4v2h11v-2h4v7h-4v-2h-11v2h-4z"/><path d="M9 14a3 3 0 0 1 6 0M12 11V6.5M7 6.5h10"/>',
+    cas:'<path d="M4.5 15.5a7.5 7.5 0 0 1 15 0M2.5 15.5h19V18h-19zM10 12.5v-6h4v6"/>',
     truck:'<path d="M2 7h11v9H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'
   };
   const netbox=$('#netbox'),netsvg=$('#netsvg'),hub=$('#hub');
-  const nn=[['Cliente','cli'],['Técnico','tec'],['Empresa de servicio','emp'],['Servicios profesionales','pro'],['Tienda','tie'],['Mayorista','may'],['Fabricante / Importador','fab']];
-  const S=[[.14,.14],[.62,.08],[.92,.3],[.86,.74],[.5,.9],[.12,.8],[.06,.46]];
-  const C=nn.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/nn.length;return[.5+Math.cos(a)*.37,.5+Math.sin(a)*.37];});
-  const nodes=nn.map(([n,k])=>{const d=document.createElement('div');d.className='node';d.innerHTML=`<div class="dot"><svg viewBox="0 0 24 24">${ico[k]}</svg></div><span>${n}</span>`;netbox.appendChild(d);return d;});
+  const nn=[['Cliente','cli'],['Técnico Independiente','tec'],['Profesional Independiente','emp'],['Tienda','tie'],['Empresa de servicios','srv'],['Importador','imp'],['Transportistas','truck'],['Fabricantes','fab'],['Mayorista','may'],['Distribuidor','dis'],['Fabricante internacional','fin'],['Proveedor industrial','val'],['Servicios industriales','cas']];
+  const S=[[.52,.09],[.85,.11],[.69,.29],[.87,.49],[.67,.7],[.85,.9],[.49,.91],[.15,.89],[.32,.71],[.13,.5],[.5,.5],[.31,.3],[.15,.1]];
+  /* final ring: 13 actors on an oval that leaves room for each label */
+  const C=nn.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/nn.length,c=Math.cos(a),n=Math.sin(a),k=Math.pow(Math.abs(c)**2.5+Math.abs(n)**2.5,-1/2.5);return[.5+c*k*.4,.5+n*k*.415];});
+  const nodes=nn.map(([n,k])=>{const d=document.createElement('div');d.className='node';d.innerHTML=`<div class="dot"><svg viewBox="0 0 24 24">${ico[k]}</svg></div><span><i>${n}</i></span>`;netbox.appendChild(d);return d;});
   const NS='http://www.w3.org/2000/svg';
   const mk=(cls)=>{const l=document.createElementNS(NS,'line');if(cls)l.setAttribute('class',cls);netsvg.appendChild(l);return l;};
-  const dashes=[[0,4],[1,2],[4,5],[0,1],[3,6]].map(p=>({p,l:mk('dash')}));
+  const dashes=[[0,1],[2,3],[4,5],[6,8],[7,9],[10,11],[12,11],[2,10],[4,6]].map(p=>({p,l:mk('dash')}));
   const spokes=nodes.map(()=>mk());
   const ring=nodes.map(()=>mk());
   const setL=(l,a,b)=>{l.setAttribute('x1',a[0]*100);l.setAttribute('y1',a[1]*100);l.setAttribute('x2',b[0]*100);l.setAttribute('y2',b[1]*100);};
@@ -816,7 +844,7 @@ section.block{padding-block:clamp(72px,10vw,130px)}
     const m=ease(clamp((p-.36)/.3)), lines=clamp((p-.66)/.24), hubS=ease(clamp((p-.42)/.25));
     const pos=nodes.map((d,i)=>{const drift=(1-m)*Math.sin(p*9+i*1.7)*.02;const x=lerp(S[i][0]+drift,C[i][0],m),y=lerp(S[i][1]-drift,C[i][1],m);d.style.left=x*100+'%';d.style.top=y*100+'%';d.classList.toggle('lit',lines>.1);return[x,y];});
     dashes.forEach(({p:[a,b],l})=>{setL(l,pos[a],pos[b]);l.style.opacity=(1-m)*.9;});
-    spokes.forEach((l,i)=>{const t=clamp(lines*1.6-i*.12);setL(l,[.5,.5],[lerp(.5,pos[i][0],t),lerp(.5,pos[i][1],t)]);l.style.opacity=t>0?1:0;});
+    spokes.forEach((l,i)=>{const t=clamp(lines*1.6-i*.55/(nodes.length-1));setL(l,[.5,.5],[lerp(.5,pos[i][0],t),lerp(.5,pos[i][1],t)]);l.style.opacity=t>0?1:0;});
     ring.forEach((l,i)=>{const j=(i+1)%nodes.length,t=clamp(lines*1.4-.4);setL(l,pos[i],[lerp(pos[i][0],pos[j][0],t),lerp(pos[i][1],pos[j][1],t)]);l.style.opacity=t>0?.45:0;});
     hub.style.transform=`scale(${hubS})`;hub.style.opacity=hubS;
     const k=p<.33?0:p<.64?1:2;netSteps.forEach((s,i)=>s.classList.toggle('on',i===k));netTicks.forEach((s,i)=>s.classList.toggle('on',i===k));
@@ -877,14 +905,20 @@ section.block{padding-block:clamp(72px,10vw,130px)}
   function layoutCards(){
     const N=cards.length,mid=(N-1)/2,idx=[...Array(N).keys()];
     const W=cardStage.clientWidth,H=cardStage.clientHeight,m=W<=860;
+    /* keep the 11-card fan footprint (arc, drop, back stack) whatever the number of cards */
+    const q=Math.min(1,5/mid),qb=Math.min(1,9/(N-2));
     const cw=m?Math.min(W*.24,H*.155,132):Math.max(155,Math.min(W*.105,H*.24,200));cardStage.style.setProperty('--cw',cw+'px');
-    const fanY=m?H*.1:H*.14,spread=m?Math.min(cw*.45,(W-cw-28)/(N-1)):Math.min(cw*.58,(W*.92-cw)/(N-1)),drop=m?3:5;
-    const fan=i=>({x:(i-mid)*spread,y:fanY+Math.abs(i-mid)**2*drop,r:(i-mid)*4,s:1,o:1,z:10-Math.round(Math.abs(i-mid))});
+    const fanY=m?H*.1:H*.14,spread=m?Math.min(cw*.45,(W-cw*1.4-20)/(N-1)):Math.min(cw*.58,(W*.92-cw)/(N-1)),drop=(m?3:5)*q*q;
+    const dF=clamp(H-32-(cIntro.offsetTop+cIntro.offsetHeight)-cw*1.49,0,drop*mid*mid),yF=Math.min(fanY,H/2-12-dF-cw*.82);
+    const fan=i=>({x:(i-mid)*spread,y:yF+((i-mid)/mid)**2*dF,r:(i-mid)*4*q,s:1,o:1,z:10-Math.round(Math.abs(i-mid))});
     const stack=i=>({x:(i-mid)*3,y:fanY-i*3,r:(i-mid)*2,s:.92,o:1,z:i});
     const fx=m?0:W*.24,fy=m?-H*.22:H*.02;
     const focus=k=>i=>{if(i===k)return{x:fx,y:fy,r:0,s:m?1.12:1.25,o:1,z:20};const o=idx.filter(n=>n!==k),j=o.indexOf(i),c=(N-2)/2;
-      return{x:fx+(j-c)*cw*(m?.24:.22),y:fy-cw*(m?.16:.22),r:(j-c)*5,s:m?.78:.82,o:.55,z:j};};
-    const fanEnd=i=>({x:(i-mid)*spread*1.04,y:fanY+H*(m?.17:.13)+Math.abs(i-mid)**2*drop,r:(i-mid)*4.5,s:1,o:1,z:10-Math.round(Math.abs(i-mid))});
+      return{x:fx+(j-c)*cw*(m?.24:.22)*qb,y:fy-cw*(m?.16:.22),r:(j-c)*5*qb,s:m?.78:.82,o:.55,z:j};};
+    /* closing fan: sits between the closing text and the bottom edge; flattens the arc if height is short */
+    const room=H-32-(cOutro.offsetTop+cOutro.offsetHeight),dE=clamp(room-cw*1.49,0,drop*mid*mid),xE=spread*1.04*mid;
+    const rE=Math.min(22.5,Math.atan(2*dE/xE)*180/Math.PI)/mid,yE=Math.min(fanY+H*(m?.17:.13),H/2-12-dE-cw*.82);
+    const fanEnd=i=>({x:(i-mid)*spread*1.04,y:yE+((i-mid)/mid)**2*dE,r:(i-mid)*rE,s:1,o:1,z:10-Math.round(Math.abs(i-mid))});
     K=[fan,stack,...idx.map(focus),fanEnd].map(f=>idx.map(i=>f(i)));
   }
   let cAct=-2;
@@ -969,6 +1003,7 @@ section.block{padding-block:clamp(72px,10vw,130px)}
     sc.prev.addEventListener('click',()=>go(sc,sc.i-1));
     sc.next.addEventListener('click',()=>{if(sc.i>=sc.stops.length-1){leave(sc);return;}go(sc,sc.i+1);});
     ui(sc);return sc;});
+  if(document.fonts)document.fonts.ready.then(()=>{layoutCards();scenes.forEach(sc=>sc.f(sc.p));});
   function ui(sc){const last=sc.i>=sc.stops.length-1;
     sc.n.textContent=sc.i+1;sc.prev.disabled=sc.i===0;
     sc.t.textContent=last?'Continuar':'Siguiente';
